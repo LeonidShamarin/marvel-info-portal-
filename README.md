@@ -4,7 +4,7 @@ A browser for Marvel characters and comics: pick a character to see its
 description, alignment and power stats; browse comic editions and open one for
 its cover, description and subjects.
 
-React with Create React App, Sass, React Router 6 and a small `useHttp` hook
+React 18 with Vite, Sass, React Router 7 and a small `useHttp` hook
 instead of a data library.
 
 ---
@@ -71,7 +71,7 @@ src/
 
 ## Running it
 
-Requires **Node 22** (the version the deployment builds with).
+Requires **Node 24** (the version the deployment builds with).
 
 ```bash
 npm install
@@ -94,9 +94,7 @@ API calls.
   not a live service, so nothing new appears in it.
 - **No caching between sessions** — the 900 KB dataset is refetched on a hard
   reload.
-- **No tests.** The testing-library packages are installed but unused.
-- **Create React App is no longer maintained upstream.** The build works and is
-  pinned to Node 22; Vite is the obvious next step.
+- **No tests.**
 
 Character data © their respective rights holders; comics metadata from Open
 Library.
