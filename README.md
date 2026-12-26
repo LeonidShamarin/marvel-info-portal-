@@ -7,6 +7,8 @@ its cover, description and subjects.
 React 18 with Vite, Sass, React Router 7 and a small `useHttp` hook
 instead of a data library.
 
+**Live:** https://marvel-info-portal-dun.vercel.app
+
 ---
 
 ## Why it does not use the Marvel API
