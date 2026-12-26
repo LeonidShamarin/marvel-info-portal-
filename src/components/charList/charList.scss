@@ -41,3 +41,27 @@
         color: #fff;
     }
 }
+
+@media (max-width: 1140px) {
+    .char {
+        // The details of the chosen hero go above the list, otherwise they
+        // would open far below the screen.
+        &__content {
+            grid-template-columns: 100%;
+            row-gap: 30px;
+            > .char__info {
+                order: -1;
+            }
+        }
+        &__grid {
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            column-gap: 20px;
+        }
+        &__item {
+            width: 100%;
+            img {
+                width: calc(100% + 30px);
+            }
+        }
+    }
+}

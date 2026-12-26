@@ -29,3 +29,19 @@
         }
     }
 }
+
+@media (max-width: 560px) {
+    .app {
+        &__header {
+            flex-direction: column;
+            gap: 10px;
+        }
+        &__menu ul {
+            justify-content: flex-start;
+            font-size: 20px;
+            li:first-child {
+                margin-left: 0;
+            }
+        }
+    }
+}

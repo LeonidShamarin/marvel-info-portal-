@@ -61,3 +61,36 @@
         right: -37px;
     }
 }
+
+@media (max-width: 1140px) {
+    .randomchar {
+        grid-template-columns: 100%;
+        &__info {
+            grid-template-rows: auto auto auto;
+        }
+    }
+}
+
+@media (max-width: 560px) {
+    .randomchar {
+        &__block {
+            grid-template-columns: 100%;
+            row-gap: 20px;
+            padding: 25px 20px;
+        }
+        &__static {
+            padding: 25px 20px;
+        }
+        &__btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            a:nth-child(1) {
+                margin-right: 0;
+            }
+        }
+        &__decoration {
+            display: none;
+        }
+    }
+}

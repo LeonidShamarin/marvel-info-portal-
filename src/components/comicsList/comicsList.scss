@@ -34,3 +34,18 @@
         }
     }
 }
+
+@media (max-width: 560px) {
+    .comics {
+        &__grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px 20px;
+        }
+        &__item-img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 225 / 345;
+            object-fit: cover;
+        }
+    }
+}
