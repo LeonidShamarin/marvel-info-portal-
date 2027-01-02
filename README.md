@@ -26,16 +26,16 @@ because of the key**:
 | with no key at all | 500 (a healthy API returns 409) |
 
 An invalid key and a missing key produce the same 500 as a valid one, so the
-gateway itself is failing for everyone — there is nothing to work around in the
+gateway itself is failing for everyone - there is nothing to work around in the
 client. Checked 15 August 2026.
 
 The app therefore reads from two public sources that need **no API key and no
 registered referrer**:
 
-- **Characters** — [akabab/superhero-api](https://github.com/akabab/superhero-api),
+- **Characters** - [akabab/superhero-api](https://github.com/akabab/superhero-api),
   a static JSON dataset of 563 heroes. The 269 published by Marvel Comics are
   the ones shown here.
-- **Comics** — the [Open Library](https://openlibrary.org/developers/api) search
+- **Comics** - the [Open Library](https://openlibrary.org/developers/api) search
   API, queried for Marvel comics, with covers from `covers.openlibrary.org`.
 
 Both are CORS-enabled, which was the deciding factor: Comic Vine has richer
@@ -45,10 +45,10 @@ comics data but blocks browser requests outright.
 
 ## What it does
 
-- **Characters** — a paged list (nine at a time, "load more"), a random
+- **Characters** - a paged list (nine at a time, "load more"), a random
   character banner, and a details panel with the character's real name, race,
   first appearance, affiliation, alignment and **power stats** as bars.
-- **Comics** — a paged grid of editions with covers, author and year, and a
+- **Comics** - a paged grid of editions with covers, author and year, and a
   single-edition page at `/comics/:comicId`.
 - Loading states use skeletons and a spinner, failures fall back to an error
   component rather than a blank screen, an error boundary catches render errors,
@@ -58,7 +58,7 @@ comics data but blocks browser requests outright.
 
 It is a single 900 KB file, so it is loaded on first use, filtered to Marvel and
 sorted by name, then kept in memory. Paging, opening a character and the random
-banner all read from that copy — the previous version made one request per
+banner all read from that copy - the previous version made one request per
 character click, and the random banner guessed an id inside a hard-coded range
 and hoped it existed.
 
@@ -66,8 +66,8 @@ and hoped it existed.
 src/
   components/    app shell, header, banner, char list/info, comics list,
                  single comic, skeleton, spinner, error boundary, pages
-  hooks/         http.hook.js — fetch wrapper with loading/error state
-  services/      MarvelService.js — both data sources and the transforms
+  hooks/         http.hook.js - fetch wrapper with loading/error state
+  services/      MarvelService.js - both data sources and the transforms
   style/         Sass variables, buttons, base styles
 ```
 
@@ -83,7 +83,7 @@ npm start
 npm run build
 ```
 
-No API key and no environment variables — both data sources are public. The
+No API key and no environment variables - both data sources are public. The
 Marvel key and its `REACT_APP_MARVEL_API_KEY` override went away with the Marvel
 API calls.
 
@@ -96,7 +96,7 @@ API calls.
   graphic novels rather than individual numbered issues with prices.
 - **The character dataset is fixed.** It is a snapshot in a GitHub repository,
   not a live service, so nothing new appears in it.
-- **No caching between sessions** — the 900 KB dataset is refetched on a hard
+- **No caching between sessions** - the 900 KB dataset is refetched on a hard
   reload.
 - **No tests.**
 
